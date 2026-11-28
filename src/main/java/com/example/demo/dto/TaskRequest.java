@@ -11,6 +11,11 @@ public record TaskRequest(
         @Size(max = 1000, message = "description must have at most 1000 characters")
         String description,
 
-        boolean completed
+        Boolean completed
 ) {
+    public TaskRequest {
+        if (completed == null) {
+            completed = false;
+        }
+    }
 }
