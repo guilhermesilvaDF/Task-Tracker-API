@@ -2,7 +2,7 @@
 
 API REST para gerenciamento de tarefas, feita com **Java 17** e **Spring Boot**.
 Projeto de estudo com foco em boas práticas: arquitetura em camadas, DTOs, validação,
-tratamento global de erros, migrations, testes automatizados e containerização.
+tratamento global de erros, migrations e testes automatizados.
 
 ## Tecnologias
 
@@ -11,27 +11,19 @@ tratamento global de erros, migrations, testes automatizados e containerização
 - Flyway (migrations)
 - springdoc-openapi (Swagger UI)
 - JUnit 5, Mockito e MockMvc
-- Docker, Docker Compose e GitHub Actions
+- GitHub Actions
 - Lombok
 
 ## Como rodar
-
-### Local (H2 em memória)
 
 ```bash
 ./mvnw spring-boot:run
 ```
 
+No Windows, use `mvnw.cmd spring-boot:run`. A aplicação usa o banco H2 em memória, então não é preciso instalar nada além do Java 17.
+
 - Swagger UI: http://localhost:8080/swagger-ui.html
 - Console H2: http://localhost:8080/h2-console (JDBC URL: `jdbc:h2:mem:tasks`, usuário `sa`, senha vazia)
-
-### Com Docker (app + PostgreSQL)
-
-```bash
-docker compose up --build
-```
-
-A API sobe em http://localhost:8080 usando o perfil `prod`.
 
 ### Testes
 
